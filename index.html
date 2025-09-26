@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Bubu ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    h1 {
+      font-size: 3em;
+      margin-top: 50px;
+      animation: fadeInDown 2s ease;
+    }
+    p {
+      font-size: 1.2em;
+    }
+    .page {
+      display: none;
+      padding: 20px;
+    }
+    .active {
+      display: block;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: #fff;
+      color: #ff4b5c;
+      font-size: 1.1em;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    textarea {
+      width: 80%;
+      height: 80px;
+      border-radius: 10px;
+      border: none;
+      padding: 10px;
+      font-size: 1em;
+    }
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-50px);} 
+      to {opacity: 1; transform: translateY(0);} 
+    }
+    .hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      bottom: 0;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 5s infinite ease-in;
+    }
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+    @keyframes float {
+      0% {transform: translateY(0) rotate(45deg); opacity: 1;}
+      100% {transform: translateY(-800px) rotate(45deg); opacity: 0;}
+    }
+  
+    /* Animated colorful gradient background */
+    body {
+      background: linear-gradient(270deg, #ff4d6d, #ffcc70, #6a11cb, #2575fc);
+      background-size: 800% 800%;
+      animation: gradientBG 15s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      width: 40px;
+      height: 60px;
+      background: red;
+      border-radius: 50% 50% 50% 50%;
+      animation: rise 12s infinite ease-in;
+      opacity: 0.7;
+    }
+    @keyframes rise {
+      from {transform: translateY(100vh);} 
+      to {transform: translateY(-120vh);} 
+    }
+    /* Stars and sparkles */
+    .star, .sparkle {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .star {width: 3px; height: 3px;}
+    .sparkle {width: 6px; height: 6px; animation: twinkle 2s infinite alternate;}
+    @keyframes twinkle {
+      from {opacity: 0.3;} 
+      to {opacity: 1;} 
+    }
+
+  </style>
+</head>
+<body>
+  <div class="hearts"></div>
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9f3c1d7a8f.mp3?filename=romantic-background-112199.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Page 0: Intro -->
+  <div class="page active" id="page0">
+    <h1>Happy Birthday Bubu ❤️</h1>
+    <p>Fatima, mujhe bohot afsos hai ke main tumhari birthday pe nahi aa saka. 
+    Lekin tum meri zindagi ka sabse khoobsurat hissa ho. 
+    Ye chhota sa gift hamesha yaadgar rahega. Happy Birthday once again! 💕</p>
+    <button onclick="nextPage()">Start Quiz</button>
+  </div>
+
+  <!-- Page 1: Yes/No Questions -->
+  <div class="page" id="page1">
+    <h2>Yes / No Questions</h2>
+    <!-- Form: submissions go to the Formspree endpoint you provided -->
+    <form id="quizForm" action="https://formspree.io/f/mzzjbnlb" method="POST">
+      <input type="hidden" name="_subject" value="Birthday quiz submission">
+
+      <p>Do you love me? ❤️</p>
+      <input type="radio" name="love" value="Yes"> Yes
+      <input type="radio" name="love" value="No"> No
+
+      <p>Kya tum mujhe hamesha support karogi?</p>
+      <input type="radio" name="support" value="Yes"> Yes
+      <input type="radio" name="support" value="No"> No
+
+      <p>Kya tum mujhe hamesha apne saath chaho gi?</p>
+      <input type="radio" name="always_together" value="Yes"> Yes
+      <input type="radio" name="always_together" value="No"> No
+
+      <p>Kya tum mere bina rah sakti ho?</p>
+      <input type="radio" name="without_me" value="Yes"> Yes
+      <input type="radio" name="without_me" value="No"> No
+
+      <button type="button" onclick="nextPage()">Next</button>
+  </div>
+
+  <!-- Page 2: Romantic Typing -->
+  <div class="page" id="page2">
+    <h2>Romantic Questions 💌</h2>
+    <p>Meri wajah se tumne sabse zyada kab hasa tha?</p>
+    <textarea name="funny_moment"></textarea>
+
+    <p>Tumhari sabse pyaari yaad mere saath kaunsi hai?</p>
+    <textarea name="memory"></textarea>
+
+    <p>Agar main tumhe abhi ek surprise doon to tum kya chaho gi?</p>
+    <textarea name="surprise"></textarea>
+
+    <p>Tum mujhe ek short love message likho 💌</p>
+    <textarea name="love_message"></textarea>
+
+    <p>Agar main tumhare liye ek khwaish puri kar sakun, to wo kya hogi?</p>
+    <textarea name="wish"></textarea>
+
+    <button type="button" onclick="nextPage()">Next</button>
+  </div>
+
+  <!-- Page 3: Naughty Questions -->
+  <div class="page" id="page3">
+    <h2>Naughty Questions 😏🔥</h2><div style="font-size:40px;">💋💋💋</div>
+    <p>Agar main abhi tumhe tight hug aur kiss karun to tum mujhe rokogi ya enjoy karogi?</p>
+    <textarea name="hug_kiss"></textarea>
+
+    <p>Agar main tumhe apni bahon me lekar sofa pe bithaun, tum kya karogi?</p>
+    <textarea name="sofa"></textarea>
+
+    <p>Agar hum dono akelay ek kamre me ho aur light band ho, tum sabse pehle kya karogi?</p>
+    <textarea name="room"></textarea>
+
+    <p>Tumhe mere kiss lips pe zyada pasand hain ya neck pe?</p>
+    <textarea name="kiss_place"></textarea>
+
+    <p>Tum chaho gi ke main tumhe kabhi surprise romantic dinner du ya ek wild night out?</p>
+    <textarea name="dinner_or_night"></textarea>
+
+    <p>Agar main tumhe candle light ke samne close karun, tum kaise react karogi?</p>
+    <textarea name="candle"></textarea>
+
+    <p>Agar main tumhe dheere se bite karun, tum kya kahogi?</p>
+    <textarea name="bite"></textarea>
+
+    <p>Agar main tumhe apne paas kheench kar apni aankhon me dekhun, tum kya feel karogi?</p>
+    <textarea name="eyes"></textarea>
+
+    <p>Agar main tumhe bed pe khinch kar apne paas bithau, tum kya karogi?</p>
+    <textarea name="bed"></textarea>
+
+    <p>Agar main tumhe ek din pura apna bana lun, tumhe kaisa lagega?</p>
+    <textarea name="whole_day"></textarea>
+
+    <p><b>Birthday present dun ga apko… ya nikah se pehle ya baad me 😉❤️</b></p>
+
+    <button type="button" onclick="nextPage()">Next</button>
+  </div>
+
+  <!-- Page 4: Fixed Notes -->
+  <div class="page" id="page4">
+    <h2>Notes for You ❤️</h2>
+    <p><b>Note 1:</b> Tumhary bina guzara mushkil a… ab a jao naw yawr 😢 Amma sy baat kro hmari engg ki… nai raha jata ab ❤️</p>
+    <p><b>Note 2:</b> Really sorry bubu… ma nai a saka. Plan b ma bnaya, apko manaya lkn hud he nai a saka 💔</p>
+    <p><b>Promise:</b> Bubu, ma tumse milny b aoun ga… with full tyari, gifts aur ek special present ky sath 🎁❤️</p>
+    <button type="submit">Submit All Answers</button>
+  </div>
+  </form>
+
+  <!-- Final Message -->
+  <div class="page" id="finalPage">
+    <h1>Thank you mah luvvv ❤️</h1>
+  </div>
+
+<script>
+let currentPage = 0;
+function nextPage(){
+  document.getElementById("page"+currentPage).classList.remove("active");
+  currentPage++;
+  if(document.getElementById("page"+currentPage)){
+    document.getElementById("page"+currentPage).classList.add("active");
+  }
+  else {
+    document.getElementById("finalPage").classList.add("active");
+  }
+}
+
+// Floating hearts animation
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration = (3+Math.random()*5) + "s";
+  document.querySelector(".hearts").appendChild(heart);
+  setTimeout(()=>heart.remove(), 8000);
+}
+setInterval(createHeart, 500);
+
+// Balloons
+setInterval(()=>{
+  const b = document.createElement('div');
+  b.className = 'balloon';
+  b.style.left = Math.random()*100 + 'vw';
+  b.style.background = ['red','pink','purple','blue'][Math.floor(Math.random()*4)];
+  b.style.animationDuration = (8+Math.random()*6)+'s';
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),12000);
+},2000);
+
+// Stars
+setInterval(()=>{
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.left = Math.random()*100 + 'vw';
+  s.style.top = Math.random()*100 + 'vh';
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),5000);
+},500);
+
+// Sparkles
+setInterval(()=>{
+  const sp = document.createElement('div');
+  sp.className = 'sparkle';
+  sp.style.left = Math.random()*100 + 'vw';
+  sp.style.top = Math.random()*100 + 'vh';
+  document.body.appendChild(sp);
+  setTimeout(()=>sp.remove(),2000);
+},700);
+
+</script>
+</body>
+</html>
